@@ -19,7 +19,7 @@ struct CEDAuditor final : Gaudi::Auditor {
   using Auditor::Auditor;
 
   Gaudi::Property<std::vector<std::string>> stopAfterSome{this, "StopAfterSome", {}, "Stop after these algorithms"};
-  Gaudi::Property<bool> stepThroughEvery{this, "StepThroughEvery", false, "Stop after every "};
+  Gaudi::Property<bool> stopAfterEvery{this, "StopAfterEvery", false, "Stop after every algorithm"};
 
   EventContext::ContextEvt_t currentEvent = EventContext::INVALID_CONTEXT_EVT;
 
@@ -31,7 +31,7 @@ struct CEDAuditor final : Gaudi::Auditor {
 
   StatusCode initialize() override {
     // Only connect auditor to glced if it is set up
-    if (!stopAfterSome.value().empty() || stepThroughEvery) {
+    if (!stopAfterSome.value().empty() || stopAfterEvery) {
       k4ced::k4GaudiCED::connect();
       k4ced::k4GaudiCED::letAuditorWait();
     }
@@ -79,10 +79,10 @@ struct CEDAuditor final : Gaudi::Auditor {
       const auto& names = stopAfterSome.value();
 
       const bool isStopAfterSome = std::find(names.begin(), names.end(), caller) != names.end();
-      const bool isStepThroughEvery = stepThroughEvery && !toExclude.contains(caller);
+      const bool isStopAfterEvery = stopAfterEvery && !toExclude.contains(caller);
 
       // Only execute breakpoint either for predefined algorithms or every algorithm
-      if (!isStopAfterSome && !isStepThroughEvery) {
+      if (!isStopAfterSome && !isStopAfterEvery) {
         return;
       }
 

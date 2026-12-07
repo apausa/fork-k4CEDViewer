@@ -9,6 +9,6 @@ parser.add_argument("--ced-stop-after", nargs="+", default=[], metavar="ALG", he
 parser.add_argument("--ced-step-through-every", action="store_true", help="Stop after every algorithm")
 args = parser.parse_known_args()[0]
 
-auditor = CEDAuditor("CEDAuditor", StopAfterSome=args.ced_stop_after, StepThroughEvery=args.ced_step_through_every)
+auditor = CEDAuditor("CEDAuditor", StopAfterSome=args.ced_stop_after, StopAfterEvery=args.ced_step_through_every)
 AuditorSvc().Auditors += [auditor]
 ApplicationMgr().AuditAlgorithms = True
