@@ -151,7 +151,7 @@ struct DrawClusters final : k4FWCore::Consumer<void(const edm4hep::ClusterCollec
         // displayed event have been determined previously and will be needed for coloring.
 
         double cluster_center[] = {cluster.getPosition()[0], cluster.getPosition()[1], cluster.getPosition()[2]};
-        double phi = cluster.getPhi();
+        double phi = cluster.getIPhi();
         double theta = cluster.getITheta();
 
         // Use the direction of the cluster center w.r.t. the origin if no intrinsic angles are given.
