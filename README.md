@@ -78,7 +78,26 @@ k4run <steering>.py ./k4CEDViewer/options/breakpoint.py --stop-after-every
 - `--stop-after-some` stops after the named algorithms.
 - `--stop-after-every` stops after every algorithm (except the Reader, Writer and sequencers).
 
-At each predefined stop, `glced` shows the detector and every collection in the event store at that point. The first stop already shows all the input, because it is read before the first algorithm. Each later stop adds what the algorithms since the previous stop produced. And in an event display job, a stop shows what the display has drawn so far.
+At each predefined stop, `glced` shows the detector and every collection in the event store at that point.
+
+In other jobs such as reconstruction, the first stop already shows all the input, because it is read before the first algorithm.
+
+<img width="1740" height="1426" alt="image" src="https://github.com/user-attachments/assets/03b5e520-4c2e-427b-b9b6-2d34d391a768" />
+
+Each later stop adds what the algorithms since the previous stop produced.
+
+<table>
+    <tr>
+        <td align="center" width="50%"> <img width="100%" alt="After VXDEndcapDigitiser" src="https://github.com/user-attachments/assets/fedb488f-9f3d-49ca-9f59-8eb90480b759" /> <br> <em>2. After VXDEndcapDigitiser</em> </td>
+        <td align="center" width="50%"> <img width="100%" alt="After InnerPlanarDigiProcessor" src="https://github.com/user-attachments/assets/583676ac-fed3-473f-86a8-1b7422d89393" /> <br> <em>3. After InnerPlanarDigiProcessor</em> </td>
+    </tr>
+    <tr>
+        <td align="center" width="50%"> <img width="100%" alt="After InnerEndcapPlanarDigiProcessor" src="https://github.com/user-attachments/assets/9b721a04-c5e2-4f1b-9df1-f4f3a02de179" /> <br> <em>4. After InnerEndcapPlanarDigiProcessor</em> </td>
+        <td align="center" width="50%"> <img width="100%" alt="After OuterPlanarDigiProcessor" src="https://github.com/user-attachments/assets/b4cc91be-0a4c-4bfb-af32-84a3af091d1a" /> <br> <em>5. After OuterPlanarDigiProcessor</em> </td>
+    </tr>
+</table>
+
+And in an event display job, a stop shows what the display has drawn so far.
 
 Breakpoints only work in single-threaded jobs. In reconstruction chains made of wrapped Marlin processors, the results are converted to EDM4hep only at the end. For CLD, you can run `CLDReconstruction.py` with `--native` to visualize the tracking output in each step.
 
