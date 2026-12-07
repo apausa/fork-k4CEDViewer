@@ -189,7 +189,7 @@ void k4ced::drawReconstructedParticles(const edm4hep::ReconstructedParticleColle
           // clusters in the displayed event have been determined previously and will be needed for coloring.
           edm4hep::Cluster cluster = clusterVec[i];
           double cluster_center[] = {cluster.getPosition()[0], cluster.getPosition()[1], cluster.getPosition()[2]};
-          double phi = cluster.getPhi();
+          double phi = cluster.getIPhi();
           double theta = cluster.getITheta();
 
           // Use the direction of the cluster center w.r.t. the origin if no intrinsic angles are given.
