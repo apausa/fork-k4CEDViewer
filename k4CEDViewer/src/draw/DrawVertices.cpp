@@ -44,6 +44,8 @@ void k4ced::drawVertices(const edm4hep::VertexCollection& col, const VerticesPar
   }
 }
 
+namespace k4ced {
+
 struct DrawVertices final : k4FWCore::Consumer<void(const std::vector<const edm4hep::VertexCollection*>&)> {
   DrawVertices(const std::string& name, ISvcLocator* svcLoc)
       : Consumer(name, svcLoc, KeyValues("colName", {"Vertices"})) {
@@ -92,4 +94,6 @@ struct DrawVertices final : k4FWCore::Consumer<void(const std::vector<const edm4
   }
 };
 
-DECLARE_COMPONENT(DrawVertices);
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawVertices, "DrawVertices")

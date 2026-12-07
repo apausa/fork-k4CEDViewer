@@ -53,6 +53,8 @@ void k4ced::drawTrackerHits(const Collection& col, const TrackerHitsParams& p) {
 template void k4ced::drawTrackerHits(const edm4hep::TrackerHit3DCollection& col, const TrackerHitsParams& p);
 template void k4ced::drawTrackerHits(const edm4hep::TrackerHitPlaneCollection& col, const TrackerHitsParams& p);
 
+namespace k4ced {
+
 struct DrawTrackerHits final : k4FWCore::Consumer<void(const std::vector<const edm4hep::TrackerHit3DCollection*>&,
                                                        const std::vector<const edm4hep::TrackerHitPlaneCollection*>&)> {
   DrawTrackerHits(const std::string& name, ISvcLocator* svcLoc)
@@ -113,4 +115,6 @@ struct DrawTrackerHits final : k4FWCore::Consumer<void(const std::vector<const e
   }
 };
 
-DECLARE_COMPONENT(DrawTrackerHits)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawTrackerHits, "DrawTrackerHits")

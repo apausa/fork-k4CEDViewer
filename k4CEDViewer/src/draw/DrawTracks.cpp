@@ -147,6 +147,8 @@ void k4ced::drawTracks(const edm4hep::TrackCollection& col, const std::string& l
   }
 }
 
+namespace k4ced {
+
 struct DrawTracks final : k4FWCore::Consumer<void(const edm4hep::TrackCollection&)> {
   DrawTracks(const std::string& name, ISvcLocator* svcLoc)
       : Consumer(name, svcLoc, KeyValue("colName", {"MarlinTrkTracks"})) {
@@ -198,4 +200,6 @@ struct DrawTracks final : k4FWCore::Consumer<void(const edm4hep::TrackCollection
   }
 };
 
-DECLARE_COMPONENT(DrawTracks)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawTracks, "DrawTracks")

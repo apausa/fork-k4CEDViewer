@@ -372,6 +372,8 @@ void k4ced::drawReconstructedParticles(const edm4hep::ReconstructedParticleColle
   }
 }
 
+namespace k4ced {
+
 struct DrawReconstructedParticles final : k4FWCore::Consumer<void(const edm4hep::ReconstructedParticleCollection&)> {
   DrawReconstructedParticles(const std::string& name, ISvcLocator* svcLoc)
       : Consumer(name, svcLoc, KeyValue("colName", {"ReconstructedParticle"})) {
@@ -504,4 +506,6 @@ struct DrawReconstructedParticles final : k4FWCore::Consumer<void(const edm4hep:
   }
 };
 
-DECLARE_COMPONENT(DrawReconstructedParticles)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawReconstructedParticles, "DrawReconstructedParticles")

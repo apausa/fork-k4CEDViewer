@@ -222,6 +222,8 @@ void k4ced::drawClusters(const edm4hep::ClusterCollection& col, const ClustersPa
   }
 }
 
+namespace k4ced {
+
 struct DrawClusters final : k4FWCore::Consumer<void(const edm4hep::ClusterCollection&)> {
   DrawClusters(const std::string& name, ISvcLocator* svcLoc)
       : Consumer(name, svcLoc, KeyValue("colName", {"PandoraClusters"})) {
@@ -342,4 +344,6 @@ struct DrawClusters final : k4FWCore::Consumer<void(const edm4hep::ClusterCollec
   }
 };
 
-DECLARE_COMPONENT(DrawClusters)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawClusters, "DrawClusters")

@@ -131,6 +131,8 @@ void k4ced::drawMCParticles(const edm4hep::MCParticleCollection& col, const std:
   }
 }
 
+namespace k4ced {
+
 struct DrawMCParticles final : k4FWCore::Consumer<void(const edm4hep::MCParticleCollection&)> {
   DrawMCParticles(const std::string& name, ISvcLocator* svcLoc)
       : Consumer(name, svcLoc, KeyValue("colName", {"MCParticle"})) {
@@ -175,4 +177,6 @@ struct DrawMCParticles final : k4FWCore::Consumer<void(const edm4hep::MCParticle
   }
 };
 
-DECLARE_COMPONENT(DrawMCParticles)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawMCParticles, "DrawMCParticles")

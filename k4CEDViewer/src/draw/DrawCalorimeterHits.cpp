@@ -45,6 +45,8 @@ void k4ced::drawCalorimeterHits(const edm4hep::CalorimeterHitCollection& col, co
   }
 }
 
+namespace k4ced {
+
 struct DrawCalorimeterHits final
     : k4FWCore::Consumer<void(const std::vector<const edm4hep::CalorimeterHitCollection*>&)> {
   DrawCalorimeterHits(const std::string& name, ISvcLocator* svcLoc)
@@ -92,4 +94,6 @@ struct DrawCalorimeterHits final
   }
 };
 
-DECLARE_COMPONENT(DrawCalorimeterHits)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawCalorimeterHits, "DrawCalorimeterHits")

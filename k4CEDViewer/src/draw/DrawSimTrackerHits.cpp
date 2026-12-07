@@ -47,6 +47,8 @@ void k4ced::drawSimTrackerHits(const edm4hep::SimTrackerHitCollection& col, cons
   }
 }
 
+namespace k4ced {
+
 struct DrawSimTrackerHits final
     : k4FWCore::Consumer<void(const std::vector<const edm4hep::SimTrackerHitCollection*>&)> {
   DrawSimTrackerHits(const std::string& name, ISvcLocator* svcLoc)
@@ -98,4 +100,6 @@ struct DrawSimTrackerHits final
   }
 };
 
-DECLARE_COMPONENT(DrawSimTrackerHits)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawSimTrackerHits, "DrawSimTrackerHits")

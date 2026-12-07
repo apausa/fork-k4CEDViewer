@@ -117,6 +117,8 @@ void k4ced::drawJets(const edm4hep::ReconstructedParticleCollection& col, const 
   }
 }
 
+namespace k4ced {
+
 struct DrawJets final : k4FWCore::Consumer<void(const edm4hep::ReconstructedParticleCollection&)> {
   DrawJets(const std::string& name, ISvcLocator* svcLoc) : Consumer(name, svcLoc, KeyValue("colName", {"Jets"})) {
 
@@ -152,4 +154,6 @@ struct DrawJets final : k4FWCore::Consumer<void(const edm4hep::ReconstructedPart
   }
 };
 
-DECLARE_COMPONENT(DrawJets)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawJets, "DrawJets")
