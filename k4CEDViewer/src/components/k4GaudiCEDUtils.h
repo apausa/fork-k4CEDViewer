@@ -29,6 +29,8 @@
 
 #include "edm4hep/Track.h"
 
+#include <fstream>
+
 // workaround for Gaudi logging
 // #define endmsg std::endl
 
