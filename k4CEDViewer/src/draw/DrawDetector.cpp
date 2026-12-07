@@ -28,6 +28,8 @@ using namespace k4ced;
 
 #include <string>
 
+namespace k4ced {
+
 struct DrawDetector final : k4FWCore::Consumer<void(const edm4hep::MCParticleCollection&)> {
   DrawDetector(const std::string& name, ISvcLocator* svcLoc)
       : Consumer(name, svcLoc, KeyValue("colName", {"MCParticles"})) {
@@ -59,8 +61,10 @@ struct DrawDetector final : k4FWCore::Consumer<void(const edm4hep::MCParticleCol
 
     //------------------------
 
-    k4GaudiCED::draw(this, 1);
+    k4GaudiCED::draw(this);
   }
 };
 
-DECLARE_COMPONENT(DrawDetector)
+} // namespace k4ced
+
+DECLARE_COMPONENT_WITH_ID(k4ced::DrawDetector, "DrawDetector")
