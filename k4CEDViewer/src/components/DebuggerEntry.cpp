@@ -25,6 +25,7 @@
 
 #include <exception>
 #include <string>
+#include <vector>
 
 // Call it from a breakpoint inside an algorithm, to visualize a collection that is still a local variable
 extern "C" void visualize_breakpoint_in_k4ced(const char* name, const podio::CollectionBase* collection) {
@@ -32,6 +33,7 @@ extern "C" void visualize_breakpoint_in_k4ced(const char* name, const podio::Col
 
   const unsigned oldLevel = log.level();
   const std::string oldName = log.name();
+  const std::vector<std::string> oldDescriptions = k4ced::k4GaudiCED::layerDescriptions();
 
   // Change the log settings
   log.level() = k4ced::LogLevel::Info;
@@ -59,7 +61,8 @@ extern "C" void visualize_breakpoint_in_k4ced(const char* name, const podio::Col
     k4ced::error() << "visualize_breakpoint_in_k4ced failed" << std::endl;
   }
 
-  // Reset the log settings
+  // Reset the log settings and the layer descriptions
   log.level() = oldLevel;
   log.name() = oldName;
+  k4ced::k4GaudiCED::layerDescriptions() = oldDescriptions;
 }
