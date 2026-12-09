@@ -14,7 +14,7 @@ Port of the CEDViewer package from iLCSoft to use Gaudi and EDM4hep (replacing M
 
 - k4FWCore
 
-### Compilation
+## Compilation
 
 Run, from the `k4CEDViewer` directory:
 
@@ -47,7 +47,7 @@ git checkout v0.5.0
 
 This is because the releases are only built with tagged versions of the packages. With the nightlies this repository should always work; if it doesn't please [open an issue](https://github.com/key4hep/k4CEDViewer/issues/new/choose).
 
-### Execute Examples
+## Execute Examples
 
 Make sure that `k4CEDViewer/install/lib` and `k4CEDViewer/install/python` are in `LD_LIBRARY_PATH` and `PYTHONPATH` respectively (`k4_local_repo` should take care of this). If they are not, they can be added by running:
 
@@ -65,7 +65,7 @@ k4run ./k4CEDViewer/options/k4_event_display.py --Input=../ILDConfig/StandardCon
 
 In `glced`, double-click an object to print it. In the terminal, press Enter to continue, or type `q` and Enter to finish the current event and end the job.
 
-### Breakpoints
+## Breakpoints after an algorithm
 
 To stop a job after some algorithms and look at the event so far, add `breakpoint.py` after the steering file.
 
@@ -100,6 +100,50 @@ Each later stop adds what the algorithms since the previous stop produced.
 And in an event display job, a stop shows what the display has drawn so far.
 
 Breakpoints only work in single-threaded jobs. In reconstruction chains made of wrapped Marlin processors, the results are converted to EDM4hep only at the end. For CLD, you can run `CLDReconstruction.py` with `--native` to visualize the tracking output in each step.
+
+## Breakpoints inside an algorithm
+
+Algorithms keep their output in local variables until they return, so the breakpoints above only show it once the algorithm has finished. To see it while the algorithm is still building it, stop the job at a line inside the algorithm with GDB and call `visualize_breakpoint_in_k4ced`. The server then shows the detector, every collection in the event store so far, and the chosen collection on top.
+
+### 1. Build package with algorithms
+
+First build the package with the algorithm in Debug mode, so that GDB can stop at any line and read local variables. For example, for [k4Reco](https://github.com/key4hep/k4Reco). It currently needs the nightlies so build k4CEDViewer with the nightlies too.
+
+```bash
+source /cvmfs/sw-nightlies.hsf.org/key4hep/setup.sh
+git clone https://github.com/key4hep/k4Reco.git
+cd k4Reco
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX=../install -G Ninja
+ninja install
+cd ..
+k4_local_repo
+```
+
+### 2. Run job under GDB
+
+Then run the job under GDB. For CLD, k4Reco algorithms only run with `--native`.
+
+```bash
+glced &
+gdb -ex "set breakpoint pending on" -ex "handle SIGPIPE nostop noprint pass" --args python $(which k4run) <reconstruction>/CLDReconstruction.py <k4CEDViewer>/k4CEDViewer/options/breakpoint.py --native --inputFiles <SIM file> --outputBasename <name> --num-events 1
+```
+
+#### 3. Set breakpoint
+
+And set a breakpoint at the GDB prompt, for example on the line in `ConformalTracking.cpp` that adds each fitted track to `outputTrackCollection`. The job stops before each track is added, so each call only shows the tracks found so far. `continue` goes on to the next stop, and `delete` followed by continue runs the job to the end.
+
+```
+(gdb) break ConformalTracking.cpp:761
+(gdb) run
+(gdb) call visualize_breakpoint_in_k4ced("outputTrackCollection", (podio::CollectionBase*)&outputTrackCollection)
+(gdb) continue
+```
+
+In `visualize_breakpoint_in_k4ced()`, the first argument is the corresponding layer name, and the second one is the actual collection (`podio::CollectionBase*` cast). Only pass PODIO collections, anything else can crash the job. Also collections of a type that k4CEDViewer can't draw are skipped with a warning.
+
+As with the breakpoints after an algorithm, this only works in single-threaded jobs. In jobs with `Draw*` algorithms, such as the event display, the call also clears what those algorithms have drawn so far in the event.
 
 ### Continuous integration (CI) in forks
 
