@@ -217,6 +217,7 @@ public:
   static void set_layer_description(const std::string& desc, int layerID);
   static void add_layer_description(const std::string& desc, int layerID);
   static void write_layer_description(void);
+  static std::vector<std::string>& layerDescriptions();
 
   /* Draws the detector geometry for CLIC and ILD.
    * features:

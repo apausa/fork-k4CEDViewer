@@ -95,6 +95,8 @@ void k4GaudiCED::write_layer_description(void) {
   }
 }
 
+std::vector<std::string>& k4GaudiCED::layerDescriptions() { return _descs; }
+
 k4GaudiCED* k4GaudiCED::instance() {
   if (_me == 0)
     _me = new k4GaudiCED;
